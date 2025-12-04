@@ -1,0 +1,11 @@
+quarkus:
+  application:
+    name: ms-quarkus-kafka-advanced-demo-consumer
+  http:
+    port: 9190
+  log:
+    level: INFO
+    category:
+      "com.ro.dev":
+        level: DEBUG
+

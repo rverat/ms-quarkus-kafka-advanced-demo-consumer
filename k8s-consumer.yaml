@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-kafka-consumer
+spec:
+  replicas: 3               # 👈 aquí defines cuántos pods quieres
+  selector:
+    matchLabels:
+      app: ms-kafka-consumer
+  template:
+    metadata:
+      labels:
+        app: ms-kafka-consumer
+    spec:
+      containers:
+        - name: ms-kafka-consumer
+          image: local/ms-quarkus-kafka-consumer:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9190
+          # SIN env vars, tu código sigue usando las IPs hardcodeadas
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-kafka-consumer-svc
+spec:
+  type: NodePort
+  selector:
+    app: ms-kafka-consumer
+  ports:
+    - port: 9190
+      targetPort: 9190
+      nodePort: 30080
+
